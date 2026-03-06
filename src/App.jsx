@@ -23,6 +23,28 @@ const App = () => {
       }
     }
 
+    const clickImage = ()=>{
+      try{
+        if(!videoRef.current)
+          return
+
+        const video = videoRef.current
+        const canvas = document.createElement("canvas")
+        canvas.width = video.videoWidth
+        canvas.height = video.videoHeight
+        const ctx = canvas.getContext("2d")
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height)
+        const url =canvas.toDataURL("image/png")
+        const a = document.createElement("a")
+        a.href = url
+        a.download = "sample.png"
+        a.click()
+      }
+      catch(err){
+          console.log(err.message)
+      }
+    }
+
   useEffect(()=>{
   startCamera()
   },[])
@@ -37,7 +59,7 @@ const App = () => {
         autoPlay
         />
         <div className='text-center'>
-        <button className='active:scale-80 transition duration-300 bg-rose-500 p-4 rounded-lg flex items-center text-white font-white font-medium text-xl gap-2'>
+        <button onClick={clickImage} className='active:scale-80 transition duration-300 bg-rose-500 p-4 rounded-lg flex items-center text-white font-white font-medium text-xl gap-2'>
          <Camera className='w-8 h-8 text-white '/>
          Click Image
         </button>
